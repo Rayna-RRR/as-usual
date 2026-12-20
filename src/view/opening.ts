@@ -10,9 +10,11 @@ const ease=(t:number,start:number,end:number)=>{
 export function firstVisit(){
   try{
     if(sessionStorage.getItem('seen-intro'))return false
-    sessionStorage.setItem('seen-intro','1')
   }catch{/* Private browsing can block storage. */}
   return true
+}
+function seen(){
+  try{sessionStorage.setItem('seen-intro','1')}catch{/* Session storage is optional. */}
 }
 
 export function opening(host:HTMLElement, slip:HTMLDialogElement, issue:()=>void){
@@ -28,11 +30,26 @@ export function opening(host:HTMLElement, slip:HTMLDialogElement, issue:()=>void
     <footer><span data-word="copies"></span><b data-word="game"></b></footer>
     </section></div>
     <svg width="100%" height="100%"><g id="tool">${press(2).replaceAll('id="','id="cine-')}</g></svg>
+    <div id="intro-choice" hidden>
+      <button id="intro-play" data-word="stampWithSound"></button>
+      <button id="intro-quiet" data-word="quietOpening"></button>
+    </div>
     <button id="intro-lang" data-name="language"></button><button id="intro-skip" data-word="skip"></button>`
   host.append(stage)
   const item=(id:string)=>document.getElementById(id)!
+  const choice=item('intro-choice')
   let time=-1
+  let silent=false
+  function play(quiet=false){
+    choice.hidden=true
+    silent=quiet
+    seen()
+    item('intro-skip').focus({preventScroll:true})
+  }
   function done(){
+    if(!choice.hidden)seen()
+    choice.hidden=true
+    silent=false
     time=-1
     stage.hidden=true
     host.classList.remove('opening')
@@ -87,13 +104,17 @@ export function opening(host:HTMLElement, slip:HTMLDialogElement, issue:()=>void
       }
     }
   }
-  return {powerUp,get active(){return time>=0},get time(){return time},done,frame,
-    begin(reduced:boolean){
+  return {powerUp,get active(){return time>=0},get time(){return time},done,frame,play,
+    get waiting(){return !choice.hidden},
+    get silent(){return silent},
+    begin(reduced:boolean,waitForSound:boolean){
+      choice.hidden=!waitForSound
+      if(!waitForSound)seen()
       if(reduced){done();return}
       host.classList.add('opening')
       rig.parentElement!.inert=true
       time=0
       frame(0)
-      item('intro-skip').focus({preventScroll:true})
+      item(waitForSound?'intro-play':'intro-skip').focus({preventScroll:true})
     }}
 }

@@ -20,14 +20,14 @@ after(async()=>{
   await server?.close()
   assert.deepEqual(errors,[])
 })
-async function open(width=1440,height=900,real=false,unsupported=false){
+async function open(width=1440,height=900,real=false,unsupported=false,first=false){
   const p=await browser.newPage({viewport:{width,height},hasTouch:width<=430})
   p.setDefaultTimeout(4500)
   p.on('pageerror',e=>errors.push(e.message))
   p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   p.on('request',r=>{if(!r.url().startsWith(url)&&!r.url().startsWith('blob:'))errors.push(r.url())})
-  await p.addInitScript(unsupported=>{
-    sessionStorage.setItem('seen-intro','1')
+  await p.addInitScript(({unsupported,first})=>{
+    if(!first)sessionStorage.setItem('seen-intro','1')
     const fill=CanvasRenderingContext2D.prototype.fillText
     window.printed=[]
     CanvasRenderingContext2D.prototype.fillText=function(...args){
@@ -54,7 +54,7 @@ async function open(width=1440,height=900,real=false,unsupported=false){
         return source
       }
     }
-  },unsupported)
+  },{unsupported,first})
   if(!real){
     await p.clock.install({time:new Date(2026,11,18)})
     await p.clock.pauseAt(new Date(2026,11,18,0,0,1))
@@ -354,5 +354,71 @@ test('Release · existing record, session language, audio preference and log sur
   assert.match(await el('paper').innerText(),/3\/3 · 79/)
   assert.match(await p.locator('[data-act=executiveLog]').innerText(),/Executive Log/i)
   assert.deepEqual(await p.evaluate(()=>({...localStorage})),fixture)
+  await p.close()
+})
+
+test('First opening · wait for a gesture before the first stamp, replay on one mixer',async()=>{
+  const {p,el,advance,click,act}=await open(1440,900,false,false,true)
+  const monitor=()=>p.evaluate(()=>window.monitor)
+  await advance(5000)
+  assert.equal((await monitor()).contexts,0)
+  assert.ok(await el('intro-play').isVisible())
+  await click('intro-lang')
+  assert.equal(await el('intro-play').textContent(),'Stamp with sound')
+  await el('intro-play').press('Enter')
+  await advance(700)
+  assert.equal((await monitor()).calls,0)
+  await advance(100)
+  assert.equal((await monitor()).calls,1)
+  await advance(100)
+  assert.equal((await monitor()).calls,2)
+  await advance(1400)
+  await advance(750)
+  assert.equal((await monitor()).calls,4)
+  await advance(1200)
+  await act('intro')
+  assert.ok(await el('intro-play').isHidden())
+  await advance(910)
+  assert.equal((await monitor()).calls,6)
+  assert.equal((await monitor()).contexts,1)
+  await p.close()
+})
+
+test('First opening · silent choice is temporary, stored mute and unsupported audio never block',async()=>{
+  const {p,el,advance}=await open(390,844,false,false,true)
+  await el('intro-quiet').tap()
+  await advance(890)
+  await advance(1400)
+  await advance(800)
+  await advance(1000)
+  assert.ok(await el('paper').isVisible())
+  assert.equal(await p.evaluate(()=>window.monitor.calls),0)
+  assert.equal(await p.evaluate(()=>localStorage.length),0)
+  await p.evaluate(()=>{
+    sessionStorage.clear()
+    localStorage.setItem('bureaucracy.audioMuted','1')
+  })
+  await p.reload()
+  await advance(4100)
+  assert.ok(await el('paper').isVisible())
+  assert.equal(await el('paper-sound').getAttribute('aria-pressed'),'false')
+  assert.equal(await p.evaluate(()=>window.monitor.contexts),0)
+  await p.close()
+  const fallback=await open(1366,768,false,true,true)
+  await fallback.advance(4100)
+  assert.ok(await fallback.el('paper').isVisible())
+  assert.ok(await fallback.el('paper-sound').isDisabled())
+  await fallback.p.close()
+})
+
+test('Direct preview · first sound tap activates audio without writing a mute preference',async()=>{
+  const {p,el,advance}=await open(390,844)
+  await p.goto(url+'?preview=executive')
+  assert.equal(await el('film-sound').getAttribute('aria-pressed'),'false')
+  await el('film-sound').tap()
+  await advance(350)
+  assert.equal(await el('film-sound').getAttribute('aria-pressed'),'true')
+  assert.ok(await p.evaluate(()=>window.monitor.calls>0))
+  assert.equal(await p.evaluate(()=>localStorage.length),0)
   await p.close()
 })

@@ -35,3 +35,9 @@
   #app .compact #mobile-tasks,#app .compact #mobile-lang {padding-inline:5px}
   #app #paper:has(.appointment) header b {font-size:13px}
 }
+/* Unlock can happen on pointerdown. Keep the action row fixed until click. */
+#film-sound {position:relative}
+#film-sound:not([data-prompt=""])::after {
+  content:attr(data-prompt);position:absolute;bottom:calc(100% + 10px);right:-2px;
+  white-space:nowrap;background:var(--paper);border:2px solid #201d16;padding:6px 9px
+}

@@ -141,6 +141,10 @@ test('C · real film, cancel, veto, stop, recovery, result and three paths',asyn
 
 test('D · cold start, stamp, pullback, print, replay, skip, session and reduced motion',async()=>{
   const {p,el,click,action,advance,shot}=await load(1440,900,true)
+  await advance(5000)
+  assert.ok(await el('intro-play').isVisible())
+  assert.ok(await el('ink').isHidden())
+  await click('intro-play')
   await advance(210)
   await shot('opening')
   await advance(585)

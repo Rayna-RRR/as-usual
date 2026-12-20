@@ -26,4 +26,28 @@
   #form h1 {margin-top:10vh}
   #form h1:lang(en) {font-size:5.4vw}
   #form .signature {font-size:2.8vw}
+  #form footer {top:83%}
+  #form footer b {white-space:nowrap}
+}
+
+#intro-choice:not([hidden]) {
+  position:absolute;left:50%;top:69%;transform:translate(-50%,-50%) rotate(-2deg);
+  display:grid;justify-items:center;gap:clamp(5px,1.2vh,14px)
+}
+#intro-choice button {position:static;white-space:nowrap;touch-action:manipulation}
+#intro-choice #intro-play {
+  font-size:clamp(18px,min(3.7vw,3.3vh),42px);font-weight:850;
+  color:#fff7df;background:linear-gradient(#bb3720,#982511);letter-spacing:.035em;
+  border:2px solid #571f0b;border-radius:5px;padding:.53em 1em;
+  box-shadow:inset 0 0 0 2px #ea7956,0 4px #642211,0 7px 9px #45180352
+}
+#intro-choice #intro-play:hover {filter:brightness(1.08)}
+#intro-choice #intro-play:active {transform:translateY(3px);box-shadow:inset 0 0 0 2px #ea7956,0 1px #642211}
+#intro-choice #intro-quiet {
+  font-size:clamp(14px,1.8vh,24px);padding:8px 14px;border:0;background:#fbf3de;
+  text-decoration:underline;text-underline-offset:3px;box-shadow:none;color:#473a2b
+}
+@media(max-height:520px){
+  #intro-choice:not([hidden]) {display:flex;gap:14px}
+  #intro-choice #intro-play {font-size:16px}
 }

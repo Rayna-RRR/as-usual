@@ -6,20 +6,29 @@ export function soundSwitch(host:HTMLElement,mixer:MachineSound,signal:AbortSign
     <path class="wave" d="M17 9q3 3 0 6M21 5q6 7 0 14"/><path class="mute" d="M17 9l6 6m0-6-6 6"/></svg>`
   function paint(){
     host.querySelectorAll<HTMLButtonElement>('.sound').forEach(b=>{
-      b.title=word(mixer.unavailable?'noSound':mixer.muted?'soundOff':'soundOn')
+      b.title=word(mixer.unavailable?'noSound':mixer.muted?'soundOff':mixer.needsGesture?'enableSound':'soundOn')
       b.setAttribute('aria-label',b.title)
-      b.setAttribute('aria-pressed',String(!mixer.muted&&!mixer.unavailable))
+      b.setAttribute('aria-pressed',String(!mixer.needsGesture&&!mixer.muted&&!mixer.unavailable))
       b.disabled=mixer.unavailable
       if(!b.childElementCount)b.innerHTML=svg
+      if(b.id==='film-sound')b.dataset.prompt=mixer.needsGesture?word('enableSound'):''
     })
   }
   host.insertAdjacentHTML('beforeend','<button class="sound" id="sound"></button>')
   host.querySelector('.compact')!.insertAdjacentHTML('beforeend','<button class="sound" id="mobile-sound"></button>')
   host.querySelector('#actions')!.insertAdjacentHTML('beforeend','<button class="sound" id="film-sound"></button>')
-  const unlock=(e:Event)=>{if(e.isTrusted&&!(e.target as Element).closest?.('.sound'))mixer.unlock()}
+  const unlock=(e:Event)=>{
+    if(!e.isTrusted||(e.target as Element).closest?.('.sound,#intro-quiet,#intro-lang'))return
+    const pending=mixer.needsGesture
+    mixer.unlock()
+    if(pending)paint()
+  }
   for(const type of ['pointerdown','keydown','touchend','click'])document.addEventListener(type,unlock,{capture:true,signal})
   host.addEventListener('click',e=>{
-    if((e.target as Element).closest('.sound')){mixer.toggle();paint()}
+    if(!(e.target as Element).closest('.sound'))return
+    if(mixer.needsGesture)mixer.unlock()
+    else mixer.toggle()
+    paint()
   },{signal})
   document.addEventListener('visibilitychange',()=>mixer.visibility(),{signal})
   window.addEventListener('pagehide',()=>mixer.clear(),{signal})

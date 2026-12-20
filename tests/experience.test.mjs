@@ -38,6 +38,7 @@ async function load(width=1600,height=900,first=false,reducedMotion='no-preferen
 
 test('Appointment, isolated calibration and live shift with the selected settings',async()=>{
   const {p,el,click,action,advance,shot,counters}=await load(1440,900,true)
+  await click('intro-quiet')
   await advance(4100)
   assert.match(await el('paper').innerText(),/流程优化主管/)
   await shot('appointment')

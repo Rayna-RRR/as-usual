@@ -22,6 +22,7 @@ export class Mixer {
   constructor(){
     try{this.muted=localStorage.getItem(pref)==='1'}catch{/* private mode */}
   }
+  get needsGesture(){return !this.context&&!this.unavailable&&!this.muted}
   unlock(){
     if(this.unavailable||this.muted||document.hidden)return
     try{

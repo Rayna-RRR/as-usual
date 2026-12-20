@@ -233,7 +233,14 @@ const intro=opening(app,slip,()=>display('directive'))
 function replay(){
   sound.clear()
   close()
-  intro.begin(reduce.matches)
+  intro.begin(reduce.matches,sound.needsGesture)
+}
+// The first frame is the document itself. Start its clock only after the
+// trusted gesture has reached the sound switch's capture listener.
+for(const id of ['intro-play','intro-quiet'])get(id).onclick=()=>{
+  if(!intro.waiting)return
+  last=performance.now()
+  intro.play(id==='intro-quiet')
 }
 function endIntro(){
   sound.clear()
@@ -339,7 +346,7 @@ function step(now:number){
   last=now
   if(!document.hidden&&!page)guide.expire(now)
   if(!document.hidden&&intro.active){
-    intro.frame(dt)
+    if(!intro.waiting)intro.frame(dt)
     if(intro.time>=2200||!intro.active) {
       desk.frame(-1,session.reduced)
       if(intro.active){
@@ -372,11 +379,14 @@ function step(now:number){
       else draw()
     }
   }
-  sound.frame(game,session,intro.time,page)
+  if(!intro.waiting&&!intro.silent)sound.frame(game,session,intro.time,page)
   animation=requestAnimationFrame(step)
 }
 document.addEventListener('visibilitychange',()=>{last=performance.now()},{signal})
-window.addEventListener('resize',()=>draw(true),{signal})
+window.addEventListener('resize',()=>{
+  draw(true)
+  if(intro.active)intro.frame(0)
+},{signal})
 reduce.addEventListener('change',()=>{session.reduced=reduce.matches;if(intro.active&&reduce.matches)endIntro();draw(true)},{signal})
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return
