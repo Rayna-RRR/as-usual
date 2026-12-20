@@ -1,5 +1,7 @@
 # 一切如常
 
+[English](README.md) · **简体中文**
+
 ### AS USUAL
 
 你有八小时，处理八十份公文。
@@ -10,7 +12,7 @@
 
 **人手不变。预算不变。要求提高。**
 
-[开始上班](https://rayna-rrr.github.io/as-usual/?lang=zh) · [English](README.md) · [查看分析案例](docs/case-study/approval-substitution.zh-CN.md)
+[开始上班](https://rayna-rrr.github.io/as-usual/?lang=zh) · [查看分析案例](docs/case-study/approval-substitution.zh-CN.md)
 
 一款关于会议、自动化和审批的双语模拟经营游戏。
 
