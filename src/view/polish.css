@@ -1,0 +1,37 @@
+.sound svg {display:block;pointer-events:none}
+.sound[aria-pressed=true] .mute,.sound[aria-pressed=false] .wave {display:none}
+.sound[aria-pressed=false] {color:#942b10}
+#app #paper-sound {padding:3px 6px}
+#sound {position:absolute;left:calc(50% + min(38vw,67vh));top:calc(50% - min(24.5vw,43.7vh));transform:translateY(-50%);background:linear-gradient(#fff6db,#dfc398);padding:8px 10px;color:#054f50;border:2px solid #3c2a19;border-radius:5px;box-shadow:inset 0 2px #fff,0 3px #806349}
+#sound[aria-pressed=false]{color:#a03217}
+#sound:active {margin-top:2px}
+#sound:hover {filter:brightness(1.06)}
+#app[data-mode=film] #sound,#app:has(#opening:not([hidden])) #sound {display:none}
+@media(max-aspect-ratio:4/5){
+  #sound {display:none}
+  #app .compact #mobile-sound,#app #actions #film-sound {padding:6px 9px}
+  #app .compact #mobile-tasks {font-size:12px;padding-inline:9px}
+  #app #paper:has(.appointment) header {gap:5px}
+  #app #paper .appointment ~ small {font-size:11px}
+  #app #paper:has(.appointment) header b{font-size:15px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .braked #plunger {translate:0 6px;transition:translate 70ms}
+  .braked #wheel {animation:lock-drum 190ms ease-out}
+  .braked #robot {animation:lock-rail 125ms ease-out}
+  @keyframes lock-rail {40%{translate:0 1.8px}80%{translate:0 -.6px}}
+  @keyframes lock-drum {28%{rotate:1.3deg}70%{rotate:-.4deg}}
+  .rig:has(.bay[data-signal=heavy]) .bay[data-signal=heavy] {animation:warning 2.6s steps(2) infinite}
+  @keyframes warning {50%{box-shadow:inset 0 0 0 4px #d55115,inset 0 0 23px #fc430350}}
+}
+#paper button[data-act=export] {color:#114e49;background:#f4e4bf}
+#paper button[data-act=export]:hover {background:#ffda8d}
+#paper .export-status {color:#8c2415}
+.export-row {margin-top:12px;text-align:center;font-size:14px}
+#paper button[data-act=export] {width:100%;border:1.5px dashed #4f4939;box-shadow:none}
+#paper .export-status:empty {display:none}
+#app #paper .sound:disabled,#app .sound:disabled {opacity:.48;cursor:default}
+@media(max-aspect-ratio:4/5) and (max-width:365px){
+  #app .compact #mobile-tasks,#app .compact #mobile-lang {padding-inline:5px}
+  #app #paper:has(.appointment) header b {font-size:13px}
+}

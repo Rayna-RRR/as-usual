@@ -1,0 +1,23 @@
+{
+  "name": "as-usual",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:model": "node --test tests/model.test.mjs",
+    "verify:rc": "node scripts/verify-rc.mjs",
+    "review": "node scripts/review.mjs",
+    "strategy": "node scripts/substitution.mjs",
+    "experiments": "node scripts/experiments.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.54.2",
+    "rollup": "4.63.2",
+    "typescript": "5.9.2",
+    "vite": "7.3.6"
+  }
+}

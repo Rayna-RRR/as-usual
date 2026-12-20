@@ -1,0 +1,65 @@
+{
+  "seed": 1978,
+  "minutes": 480,
+  "seconds": 120,
+  "arrivalInterval": 6,
+  "complexShare": 0.35,
+  "maxReturns": 2,
+  "initial": {
+    "meetings": 1,
+    "automation": 50,
+    "approvals": 0
+  },
+  "baseline": {
+    "meetings": 1,
+    "automation": 50,
+    "approvals": 1
+  },
+  "limits": {
+    "meetings": [
+      0,
+      8,
+      1
+    ],
+    "automation": [
+      0,
+      100,
+      10
+    ],
+    "approvals": [
+      0,
+      4,
+      1
+    ]
+  },
+  "executive": {
+    "minute": 120,
+    "extraApprovals": 1,
+    "budgetHoverMs": 2000,
+    "revealMs": 10000
+  },
+  "version": "0.2.0",
+  "vetoMinutes": 24,
+  "service": {
+    "meetingBase": 1,
+    "meetingPerHour": 2,
+    "infoBase": 0.16,
+    "infoComplex": 0.25,
+    "processBase": 7,
+    "processComplex": 4,
+    "saving": 0.75,
+    "errorBase": 0.025,
+    "errorManual": 0.02,
+    "errorComplex": 0.46,
+    "stamp": 2,
+    "miss": 0.4,
+    "correction": 2,
+    "inspection": 1,
+    "returnTrip": 2
+  },
+  "targets": {
+    "delivered": 78,
+    "rate": 0.1,
+    "average": 16
+  }
+}

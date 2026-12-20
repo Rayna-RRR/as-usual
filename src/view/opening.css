@@ -1,0 +1,29 @@
+#opening, #opening>svg, #form {position:absolute;inset:0;overflow:hidden}
+#opening>svg {pointer-events:none;filter:drop-shadow(0 1.8vh 1.4vh #3218044d)}
+#app.opening #press2 {visibility:hidden}
+#app:has(#opening:not([hidden])) .compact {display:none}
+#form {transform-origin:50% 75%;background:radial-gradient(ellipse at 47% 24%,#fffdf0,#f7ecd4 66%,#cdbb98);color:#211e18}
+#form:after,#ink:after {content:'';position:absolute;inset:0;opacity:.1;background-image:var(--grain);mix-blend-mode:multiply}
+#form section {position:absolute;inset:-4% max(6%,50% - 75vh);border:1px solid #49351d66;border-inline:4px double #49351d66;padding:0 4%;transform:rotate(-2deg)}
+#form header,#form footer,#form aside {display:flex;align-items:center;gap:1.5vw;font:bold min(1.6vw,2.4vh) 'Courier New',monospace}
+#form header {height:21%;padding-top:5vh;border-bottom:7px double}
+#form header i {background:repeating-linear-gradient(-63deg,currentColor 0 12%,transparent 12% 20%);width:min(7vw,10vh);height:min(3.2vw,5vh)}
+#form header b {flex:auto;letter-spacing:.1em}
+#form header strong {color:#a12f13;font-size:1.35em}
+#form aside {justify-content:space-between;margin-top:2vh;letter-spacing:.16em;font-size:min(1.25vw,2vh)}
+#form aside i {background:repeating-linear-gradient(90deg,#221c18 0 3px,transparent 3px 5px,#221c18 5px 6px,transparent 6px 8px,#221c18 8px 10px,transparent 10px 14px);width:14vw;height:3vh}
+#form h1 {font:1000 min(7vw,11vh)/1.12 "PingFang SC",Arial,sans-serif;letter-spacing:-.04em;margin:3.6vh auto 0;text-align:center;-webkit-text-stroke:.025em;white-space:nowrap}
+#form h1:lang(en){font-size:min(5.1vw,7.5vh);letter-spacing:-.055em;transform:scaleX(.97)}
+#form .signature {position:absolute;top:57%;bottom:15%;left:5%;right:5%;border-block:2px solid #66523b88;background:repeating-linear-gradient(transparent 0 calc(7vh - 1px),#837b693d calc(7vh - 1px) 7vh);padding:1vh 0;color:#675c4b;font:bold min(1.35vw,2vh) monospace}
+#ink {position:absolute;left:50%;top:45%;transform:translate(-50%,-50%) rotate(-9deg);color:#ce210b;border:.09em solid;outline:.022em solid;outline-offset:-.17em;border-radius:.07em;font:1000 min(13vw,19vh)/1 Arial,sans-serif;letter-spacing:.04em;white-space:nowrap;padding:.09em .21em .13em .25em;background:white;mix-blend-mode:multiply;-webkit-text-stroke:.045em}
+#ink:lang(en){font-size:min(10vw,16vh);letter-spacing:-.05em}
+#ink:after {opacity:.28;mix-blend-mode:screen;background-size:115px}
+#form footer {position:absolute;top:87%;left:5%;right:5%;justify-content:space-between}
+#opening button {position:absolute;bottom:3%;right:2%;padding:9px 19px;background:var(--paper);border:2px solid;box-shadow:2px 3px;font-weight:bold}
+#opening #intro-lang {left:2%;right:auto}
+@media(max-aspect-ratio:4/5){
+  #form header,#form aside,#form footer {font-size:2.4vw}
+  #form h1 {margin-top:10vh}
+  #form h1:lang(en) {font-size:5.4vw}
+  #form .signature {font-size:2.8vw}
+}

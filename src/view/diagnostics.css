@@ -1,0 +1,63 @@
+/* Small, serviceable fittings on the original 1600×900 cabinet. */
+.rig .port {position:absolute;background:none;border:0;text-align:left;padding:0 10px;color:#eadcc1}
+.port svg {width:18px;fill:currentColor;vertical-align:middle}
+.port:hover,.port:focus-visible {background:#ffdc8a26;color:#fff;outline:2px solid #ffcd71;outline-offset:-3px}
+.rig .mode {position:absolute;top:537px;border:1.6px solid #18110b;border-radius:4px;background:#25231f;color:#ffebbd;box-shadow:inset 0 0 0 1px #b49d7a;font:bold 16px/23px Arial,sans-serif;padding:0 9px;white-space:nowrap;transform:translateX(-50%);pointer-events:none}
+.mode:empty {display:none}
+#direct {left:392px}
+#power {left:669px}
+#power[data-risk=true] {font-size:14px;color:#ffbf65}
+#route {left:951px}
+.rig:has(#cargo11[data-task]:not([data-task=""])) #route {left:913px;font-size:14px;padding-inline:5px}
+#power[data-risk=true]:lang(en) {font-size:13px;padding-inline:6px}
+#machine .bay[data-lock]::after {content:attr(data-lock);position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font:bold 15px/22px Arial,sans-serif;white-space:nowrap;padding:0 8px;border:1px solid #9adbbb;border-radius:3px;background:#00524b;color:#fff7d9}
+.bay.involved {outline:3px solid #68f8cd;outline-offset:-7px}
+.bay.recirculating {border-bottom:5px solid #ff5916}
+.bay.examined {outline:4px solid #ffda78;outline-offset:-5px}
+#machine .selected-dial {box-shadow:0 0 6px 4px #ffcd53,inset 0 0 0 4px #07574e}
+#paper:has(.service-sheet) {width:min(412px,94vw)}
+#paper:has(.service-sheet)::backdrop {background:#24160738}
+#paper .service-sheet h2 {font-size:20px;color:#07574e}
+.service-sheet .findings {border-block:1px dashed #9d7b55;margin:12px 0;padding:10px 0;font:15px/1.55 Arial,sans-serif}
+.findings b {color:#97290b}
+.service-sheet p {margin:3px 0}
+@media(min-width:920px){
+  #paper[data-side=left] {margin:auto auto auto 1.2vw;width:min(368px,27vw)}
+  #paper[data-side=left] section {padding:18px 18px 22px;font-size:14px}
+  #paper[data-side=left] .findings {font-size:14px;line-height:1.42}
+  #paper[data-side=left] .service-sheet h2 {font-size:18px;padding:8px 0;margin:10px 0}
+  #paper[data-side=left] header b {font-size:16px}
+  #paper[data-side=left] footer {margin-top:10px}
+  #paper[data-side=left] small {margin-top:12px}
+  #paper[data-side=left]:has(.qc-sheet) {margin-top:2vh;width:min(450px,44vw);max-height:69vh}
+  #paper[data-side=right] {margin:auto 3vw auto auto}
+}
+#machine #progress:has(.recent) {display:grid;grid-template-columns:18% 23% 27% 32%;align-items:center;font-size:17px;padding:0}
+#machine #progress:has(.recent) span {width:auto;white-space:nowrap}
+#machine #progress .recent {background:#ebcf9e}
+#machine #progress .improving,#mobile-progress .improving,.improving {background:#d5e7c4;color:#00564d}
+#ports {display:none}
+@media(max-aspect-ratio:4/5){
+  #app[data-mode=preview]:not(:has(#opening:not([hidden]))) #ports {display:flex;position:absolute;top:calc(50% - 24vw - 156px);width:100%;justify-content:center;gap:5px}
+  #ports button {padding:5px 6px;background:#302c24;color:#fff2d0;border:1px solid #201910;box-shadow:inset 0 0 0 2px #6c604c;border-radius:4px;min-height:34px;font:bold 13px Arial;min-width:20%}
+  #ports button:focus-visible {outline:3px solid #ffc979}
+  #ports button:before {content:'⌕ ';color:#ffc979}
+  #app #bulletin {top:auto;bottom:calc(50% + 24vw + 165px);transform:translateX(-50%)}
+  #app[data-mode=preview] #mobile-progress:has(.recent):not([hidden]) {display:grid;grid-template-columns:45% 55%;gap:2px 0;line-height:16px;top:calc(50% + 24vw - 111px)}
+  #mobile-progress:has(.recent) span {max-width:none;font-size:11px}
+  #app #guard {top:auto}
+}
+@media(max-aspect-ratio:4/5) and (max-height:740px){
+  #app #bulletin {bottom:auto;top:4px;font-size:11px;padding:4px}
+  #app:not([data-mode=film]) div.compact {gap:3px}
+  #app .compact button {min-height:34px;padding:4px}
+  #app #guard {bottom:4px}
+}
+#paper .neighbors {background:#f7ecd3;border:1px solid #9a8564;padding:9px 12px}
+.neighbors>summary {font-weight:bold}
+.scenario {display:grid;grid-template-columns:1fr auto;padding:6px 0;border-bottom:1px dotted #987d5e}
+.scenario strong {font-family:Arial,sans-serif}
+.scenario b {color:#00514c}
+.scenario span {grid-column:1/-1;margin-top:2px}
+#paper:has(.neighbors) .review-note {margin:8px 0;font-size:14px}
+#paper:has(.neighbors) .review-note p {margin:4px 0}

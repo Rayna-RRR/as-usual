@@ -1,0 +1,49 @@
+#paper {padding:0;border:0;overflow:auto;max-height:94dvh;width:min(455px,94vw);background:transparent;filter:drop-shadow(4px 9px 10px #1e150f66);color:#211e17}
+#paper::backdrop {background:#21170866}
+#paper section {padding:24px 27px 30px;font:15px/1.4 "Courier New","PingFang SC",monospace;
+  background:repeating-linear-gradient(#af88460b 0 1px,transparent 1px 4px),#fff7df;
+  mask:linear-gradient(#000 0 0) center/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#000 90deg,transparent 0) top/12px 7px repeat-x,conic-gradient(from 135deg at top,#000 90deg,transparent 0) bottom/12px 7px repeat-x}
+#paper header,#paper footer,.pair,#paper .log button {display:flex;align-items:center;gap:8px}
+#paper header b {font:bold 18px Arial;margin-right:auto;letter-spacing:-.9px}
+#paper h2 {font-size:22px;font-weight:900;text-align:center;text-transform:uppercase;line-height:1.12;margin:15px 0;padding:12px 0;border-block:2px solid}
+#paper .meta,#paper small {display:block;font-size:12px;color:#645743;margin-top:6px}
+#paper small {text-align:center;margin-top:18px}
+#paper button {padding:8px 11px;background:none;border:1.5px solid #251f16;font-weight:bold;box-shadow:1px 2px #2a2117}
+#paper button.primary {background:#094e54;color:#fff8e8}
+#paper button:hover {background:#fed285;color:#1e140b}
+#paper button:active {transform:translateY(2px)}
+#paper header button {box-shadow:none;font-size:14px;padding:4px 9px}
+#paper hr {border:0;border-top:1.5px dashed;margin:10px 0}
+#paper footer {margin-top:18px;flex-wrap:wrap;justify-content:center}
+#paper footer button {flex:auto}
+#paper .log {max-height:52dvh;overflow:auto}
+#paper .log button {width:100%;justify-content:space-between;font-size:14px;border-width:0 0 1px;box-shadow:none}
+.pair {justify-content:space-between;margin:4px 0}
+.pair b {text-align:right}
+@media(max-width:540px){#paper section{font-size:14px;padding:22px 16px}#paper .log button {font-size:12px}}
+#paper .headline {font:bold 18px Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#035759;margin-top:16px;text-align:center}
+.directive .pair {font-size:16px;margin-block:10px}
+.scarlet,.miss {color:#ab2917}
+.scarlet {font-weight:bold;border:2px solid;display:inline-block;transform:rotate(-3deg);padding:4px 8px;margin:12px 0 0}
+#paper .metric {position:relative;padding:3px 0 3px 14px;border-left:4px solid;margin:6px 0}
+.metric.good {color:#006057}
+#paper .metric small {margin:0;text-align:left;color:inherit;font-weight:bold}
+#paper .metric .pair {margin:0}
+#progress {position:absolute;left:260px;top:765px;width:1080px;height:32px;font:bold 16px Arial,sans-serif;letter-spacing:.2px;background:transparent;border:none;color:#532c13}
+#progress span {display:inline-block;text-align:center;width:33%}
+#progress span+span {border-left:1px solid #855e37}
+#progress .lit {color:#005b53}
+#progress:hover {background:#fff2d66b}
+#machine .key {white-space:nowrap}
+#machine #start {padding:0;font-size:16px}
+#paper .path {border-top:1px dashed;padding-top:7px;margin-top:7px}
+#paper .path>b {color:#06575d}
+#paper .path .pair {font-size:13px}
+#paper:has(.metric) section {font-size:14px;line-height:1.22}
+#paper:has(.metric) p {margin-block:8px}
+#paper:has(.metric) .metric {display:flex;align-items:center;gap:5px;padding-block:1px}
+#paper:has(.metric) .metric .pair {flex:1}
+#paper footer {font-size:14px}
+.system-status {text-align:center;border-top:1px dashed #837452;padding-top:12px;margin-top:17px;font:bold 13px/1.45 'Courier New','PingFang SC',monospace;letter-spacing:.04em;color:#62543f}
+#paper header b {white-space:nowrap}
+@media(max-width:480px){#paper header b:lang(zh),#app #paper .appointment header b:lang(zh) {white-space:normal;font-size:14px;line-height:1.05}}
